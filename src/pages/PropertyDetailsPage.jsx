@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, Building2, CalendarClock, Layers, MapPin, Pencil, Phone, PhoneCall, Ruler, Shield, Trash2, User } from "lucide-react";
+import { ArrowLeft, BedDouble, Building2, CalendarClock, Layers, MapPin, Pencil, Phone, PhoneCall, Ruler, Shield, Trash2, User } from "lucide-react";
 import ConfirmDialog from "@/components/common/ConfirmDialog";
 import EmptyState from "@/components/common/EmptyState";
 import ErrorState from "@/components/common/ErrorState";
 import StatusBadge from "@/components/common/StatusBadge";
 import AmenitiesCard from "@/components/property/AmenitiesCard";
+import InstagramCard from "@/components/property/InstagramCard";
 import LocationCard from "@/components/property/LocationCard";
 import MediaGallery from "@/components/property/MediaGallery";
 import NearbyCard from "@/components/property/NearbyCard";
@@ -138,6 +139,7 @@ export default function PropertyDetailsPage() {
               </div>
               <Info icon={Ruler} label="Area">{formatArea(property.area)}</Info>
               <Info icon={Building2} label="Property type">{property.property_type}</Info>
+              <Info icon={BedDouble} label="BHK">{property.bhk_type || "—"}</Info>
               <Info icon={Layers} label="Number of floors">{floors === null || floors === undefined ? "—" : floors}</Info>
               <Info icon={Shield} label="Property boundary available">
                 <span className={property.has_boundary ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground"}>
@@ -149,6 +151,8 @@ export default function PropertyDetailsPage() {
           </Card>
 
           <LocationCard property={property} />
+
+          <InstagramCard property={property} />
 
           <Card>
             <CardHeader><CardTitle>Owner and follow-up</CardTitle></CardHeader>

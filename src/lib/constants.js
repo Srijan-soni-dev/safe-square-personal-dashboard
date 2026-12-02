@@ -3,6 +3,7 @@ export const APP_SHORT_NAME = "Safe Square";
 
 export const PROPERTY_TYPES = ["Plot", "House", "Flat", "Villa", "Commercial"];
 export const PROPERTY_STATUSES = ["Available", "Sold", "Rented"];
+export const BHK_OPTIONS = ["1 RK", "1 BHK", "2 BHK", "3 BHK", "4 BHK", "5 BHK", "6+ BHK"];
 
 export const IMAGE_BUCKET = "property-images";
 

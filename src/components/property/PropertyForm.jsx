@@ -5,7 +5,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, Shield } from "lucide-react";
 import FormField from "@/components/common/FormField";
 import AmenitiesSection from "@/components/property/AmenitiesSection";
-import LocationCapture from "@/components/property/LocationCapture";
 import MediaUploader from "@/components/property/MediaUploader";
 import NearbySection from "@/components/property/NearbySection";
 import ToggleField from "@/components/property/ToggleField";
@@ -14,7 +13,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { MAX_MEDIA_FILES, PROPERTY_STATUSES, PROPERTY_TYPES } from "@/lib/constants";
+import { BHK_OPTIONS, MAX_MEDIA_FILES, PROPERTY_STATUSES, PROPERTY_TYPES } from "@/lib/constants";
 import { formatPriceShort } from "@/lib/format";
 import { getMediaList, validateMediaFile } from "@/lib/media";
 import { emptyPropertyValues, propertySchema } from "@/schemas/propertySchema";
@@ -42,7 +41,6 @@ export default function PropertyForm({ property, onSubmit, submitting, submitLab
     handleSubmit,
     watch,
     control,
-    setValue,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(propertySchema),
@@ -106,10 +104,16 @@ export default function PropertyForm({ property, onSubmit, submitting, submitLab
             {PROPERTY_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
           </Select>
         </FormField>
+        <FormField label="BHK" htmlFor="bhkType" error={errors.bhkType?.message} hint="Leave as Not specified for plots and commercial">
+          <Select id="bhkType" aria-invalid={!!errors.bhkType} {...register("bhkType")}>
+            <option value="">Not specified</option>
+            {BHK_OPTIONS.map((b) => <option key={b} value={b}>{b}</option>)}
+          </Select>
+        </FormField>
         <FormField label="Number of Floors" htmlFor="numberOfFloors" error={errors.numberOfFloors?.message} hint="Whole number. Leave blank for plots.">
           <Input id="numberOfFloors" type="number" min="0" max="200" step="1" inputMode="numeric" placeholder="e.g. 2" aria-invalid={!!errors.numberOfFloors} {...register("numberOfFloors")} />
         </FormField>
-        <div className="flex items-start sm:pt-[26px]">
+        <div className="sm:col-span-2">
           <ToggleField
             control={control}
             name="hasBoundary"
@@ -142,7 +146,14 @@ export default function PropertyForm({ property, onSubmit, submitting, submitLab
         </FormField>
       </Section>
 
-      <LocationCapture register={register} errors={errors} watch={watch} setValue={setValue} />
+      <Section title="Links" description="Optional links for this property.">
+        <FormField label="Google Maps Location URL" htmlFor="mapLink" error={errors.mapLink?.message} hint="In Google Maps tap Share, then Copy link, and paste it here" className="sm:col-span-2">
+          <Input id="mapLink" type="url" inputMode="url" autoComplete="off" placeholder="https://maps.google.com/..." aria-invalid={!!errors.mapLink} {...register("mapLink")} />
+        </FormField>
+        <FormField label="Instagram URL" htmlFor="instagramUrl" error={errors.instagramUrl?.message} className="sm:col-span-2">
+          <Input id="instagramUrl" type="url" inputMode="url" autoComplete="off" placeholder="https://www.instagram.com/..." aria-invalid={!!errors.instagramUrl} {...register("instagramUrl")} />
+        </FormField>
+      </Section>
 
       <AmenitiesSection control={control} register={register} />
 

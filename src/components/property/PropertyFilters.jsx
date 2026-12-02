@@ -3,7 +3,7 @@ import { Search, SlidersHorizontal, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
-import { PROPERTY_STATUSES, PROPERTY_TYPES } from "@/lib/constants";
+import { BHK_OPTIONS, PROPERTY_STATUSES, PROPERTY_TYPES } from "@/lib/constants";
 import { countActiveFilters, defaultFilters } from "@/lib/filterProperties";
 
 export default function PropertyFilters({ filters, onChange }) {
@@ -24,7 +24,7 @@ export default function PropertyFilters({ filters, onChange }) {
             className="pl-9"
           />
         </div>
-        <div className="grid grid-cols-2 gap-3 lg:flex">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:flex">
           <Select value={filters.type} onChange={set("type")} aria-label="Filter by property type" className="lg:w-40">
             <option value="all">All types</option>
             {PROPERTY_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
@@ -32,6 +32,10 @@ export default function PropertyFilters({ filters, onChange }) {
           <Select value={filters.status} onChange={set("status")} aria-label="Filter by status" className="lg:w-40">
             <option value="all">All statuses</option>
             {PROPERTY_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
+          </Select>
+          <Select value={filters.bhk} onChange={set("bhk")} aria-label="Filter by BHK" className="lg:w-36">
+            <option value="all">All BHK</option>
+            {BHK_OPTIONS.map((b) => <option key={b} value={b}>{b}</option>)}
           </Select>
         </div>
         <div className="flex gap-2">

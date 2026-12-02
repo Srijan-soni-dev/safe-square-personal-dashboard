@@ -1,6 +1,6 @@
 import { supabase } from "@/lib/supabaseClient";
-import { buildMapLink, isValidCoord } from "@/lib/geo";
 import { withAmenityDefaults, withNearbyDefaults } from "@/lib/features";
+import { normalizeUrl } from "@/lib/links";
 import { getMediaList, splitMedia } from "@/lib/media";
 import { deleteMediaByUrls, uploadMedia } from "@/services/storageService";
 
@@ -8,7 +8,6 @@ const TABLE = "properties";
 
 /** Form (camelCase) -> database (snake_case) */
 export function toDbPayload(v) {
-  const hasCoords = isValidCoord(v.latitude, v.longitude);
   return {
     title: v.title.trim(),
     property_type: v.propertyType,
@@ -20,9 +19,9 @@ export function toDbPayload(v) {
     location: v.location.trim(),
     address: v.address.trim(),
     description: (v.description || "").trim(),
-    latitude: hasCoords ? Number(v.latitude) : null,
-    longitude: hasCoords ? Number(v.longitude) : null,
-    map_link: hasCoords ? buildMapLink(v.latitude, v.longitude) : "",
+    bhk_type: v.bhkType || "",
+    map_link: normalizeUrl(v.mapLink),
+    instagram_url: normalizeUrl(v.instagramUrl),
     amenities: v.amenities,
     nearby_facilities: Object.fromEntries(Object.entries(v.nearby).map(([k, val]) => [k, (val || "").trim()])),
     owner_name: v.ownerName.trim(),
@@ -47,8 +46,9 @@ export function toFormValues(p) {
     location: p.location ?? "",
     address: p.address ?? "",
     description: p.description ?? "",
-    latitude: p.latitude != null ? String(p.latitude) : "",
-    longitude: p.longitude != null ? String(p.longitude) : "",
+    bhkType: p.bhk_type ?? "",
+    mapLink: p.map_link ?? "",
+    instagramUrl: p.instagram_url ?? "",
     amenities: { ...amenities, water_source: [...(amenities.water_source || [])] },
     nearby: withNearbyDefaults(p.nearby_facilities),
     ownerName: p.owner_name ?? "",

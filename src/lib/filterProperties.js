@@ -2,6 +2,7 @@ export const defaultFilters = {
   search: "",
   type: "all",
   status: "all",
+  bhk: "all",
   minPrice: "",
   maxPrice: "",
   minArea: "",
@@ -23,7 +24,7 @@ export function applyFilters(list, f) {
 
   return list.filter((p) => {
     if (q) {
-      const hay = [p.title, p.owner_name, p.owner_phone, p.additional_contact_number, p.location, p.address]
+      const hay = [p.title, p.owner_name, p.owner_phone, p.additional_contact_number, p.location, p.address, p.bhk_type]
         .filter(Boolean)
         .join(" ")
         .toLowerCase();
@@ -31,6 +32,7 @@ export function applyFilters(list, f) {
     }
     if (f.type !== "all" && p.property_type !== f.type) return false;
     if (f.status !== "all" && p.status !== f.status) return false;
+    if (f.bhk !== "all" && p.bhk_type !== f.bhk) return false;
     if (minPrice !== null && Number(p.price) < minPrice) return false;
     if (maxPrice !== null && Number(p.price) > maxPrice) return false;
     if (minArea !== null && Number(p.area) < minArea) return false;
